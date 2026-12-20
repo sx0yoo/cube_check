@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>cube_check</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--mut:light-dark(#555d69,#a5adba);--line:light-dark(#d5d9df,#333a45);--red:light-dark(#c1121f,#ff7a80);--blu:light-dark(#0b4f8a,#8cc4f5);--pane:light-dark(#f4f5f7,#181d25)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",sans-serif;overflow-x:hidden}
+main{max-width:860px;margin:auto;padding:36px 20px 60px}h1,h2{font-family:"Noto Serif KR",serif;line-height:1.25;margin:0}h1{font-size:clamp(30px,5vw,40px)}h2{font-size:23px}
+p{max-width:66ch;margin:12px 0}section{margin-top:36px}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+#state{font-weight:600;color:var(--blu)}svg{display:block;width:100%;height:280px;margin-top:12px}svg text{fill:var(--mut);font-size:13px}
+.box{overflow:auto;max-height:560px;margin-top:8px;border-bottom:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{position:sticky;top:0;background:var(--bg)}th:first-child,td:first-child{text-align:left}td:last-child{color:var(--red)}
+pre{overflow-x:auto;background:var(--pane);padding:16px;margin:12px 0 0;font:14px/1.65 ui-monospace,Consolas,"Noto Sans KR",monospace}
+button{font:600 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;flex:none}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+small{color:var(--mut);font-size:14px}@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}}
+</style></head><body><main>
+<h1>cube_check</h1>
+<p>한 변이 1인 정육면체의 각 모서리를 n등분하고, 격자점 두 개를 이은 선분 중에서 그 선분을 한 변으로 하는 정육면체의 부피가 2에 가장 가까운 것을 찾는다. 아래의 파이썬 코드가 이 페이지에서 바로 실행된다.</p>
+<p id="state" role="status">저장된 결과를 보여 주는 중</p>
+<section><div class="h"><h2>n에 따른 2와의 차이</h2></div><svg id="chart" role="img" aria-label="n에 따른 부피와 2의 차이를 로그 눈금으로 나타낸 그래프"></svg></section>
+<section><div class="h"><h2>전체 결과</h2><button id="run">다시 실행</button></div><div class="box"><table><thead><tr><th>n</th><th>(a, b, c)</th><th>길이 d</th><th>부피 d³</th><th>2와의 차이</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section><div class="h"><h2>파이썬 코드</h2></div><pre id="code"># 정육면체의 각 모서리를 n등분한 격자점 두 개를 이은 선분 중에서
+# 그 선분을 한 변으로 하는 정육면체의 부피가 2에 가장 가까운 것을 찾는다.
+
+LAST = 60                                 # 1부터 몇까지 계산할지
+
+for n in list(range(1, LAST + 1)) + [100]:
+    best_error = 100                      # 지금까지 찾은 가장 작은 차이
+    for a in range(1, n + 1):             # 가로 방향 칸 수
+        for b in range(0, a + 1):         # 세로 방향 칸 수 (a 이하만 보면 충분)
+            for c in range(0, b + 1):     # 높이 방향 칸 수 (b 이하만 보면 충분)
+                d = (a*a + b*b + c*c) ** 0.5 / n   # 선분의 길이
+                volume = d ** 3                    # 정육면체의 부피
+                error = abs(volume - 2)            # 2와의 차이
+                if error &lt; best_error:
+                    best_error = error
+                    answer = (a, b, c, d, volume)
+    a, b, c, d, volume = answer
+    print(n, a, b, c, f&quot;{d:.6f}&quot;, f&quot;{volume:.6f}&quot;, f&quot;{best_error:.6f}&quot;)</pre></section>
+<p><small>코드와 페이지는 생성형 AI(Claude)로 만들었다.</small></p>
+</main>
+<script type="text/plain" id="saved">1 1 1 0 1.414214 2.828427 0.828427
+2 2 1 1 1.224745 1.837117 0.162883
+3 3 2 1 1.247219 1.940119 0.059881
+4 4 3 0 1.250000 1.953125 0.046875
+5 4 4 3 1.280625 2.100225 0.100225
+6 5 4 4 1.258306 1.992317 0.007683
+7 7 5 2 1.261680 2.008389 0.008389
+8 7 7 2 1.262438 2.012011 0.012011
+9 8 7 4 1.261980 2.009819 0.009819
+10 10 7 3 1.256981 1.986029 0.013971
+11 8 8 8 1.259673 1.998820 0.001180
+12 12 7 6 1.261062 2.005439 0.005439
+13 12 10 5 1.261632 2.008160 0.008160
+14 14 10 4 1.261680 2.008389 0.008389
+15 14 9 9 1.261393 2.007016 0.007016
+16 15 10 9 1.259340 1.997235 0.002765
+17 13 13 11 1.260252 2.001577 0.001577
+18 15 15 8 1.259532 1.998146 0.001854
+19 16 14 11 1.259864 1.999729 0.000271
+20 17 15 11 1.259960 2.000187 0.000187
+21 18 16 11 1.260781 2.004099 0.004099
+22 16 16 16 1.259673 1.998820 0.001180
+23 22 16 10 1.260120 2.000946 0.000946
+24 20 17 15 1.259685 1.998875 0.001125
+25 24 20 4 1.259841 1.999620 0.000380
+26 23 20 12 1.259872 1.999768 0.000232
+27 23 22 12 1.259804 1.999442 0.000558
+28 22 20 19 1.260163 2.001151 0.001151
+29 25 22 15 1.259447 1.997744 0.002256
+30 24 23 18 1.260071 2.000712 0.000712
+31 25 24 18 1.259718 1.999032 0.000968
+32 26 25 18 1.259728 1.999080 0.000920
+33 27 26 18 1.260038 2.000556 0.000556
+34 33 25 11 1.259909 1.999942 0.000058
+35 35 24 12 1.260062 2.000669 0.000669
+36 31 30 14 1.259838 1.999604 0.000396
+37 34 24 21 1.259877 1.999790 0.000210
+38 32 28 22 1.259864 1.999729 0.000271
+39 33 29 22 1.259807 1.999457 0.000543
+40 34 30 22 1.259960 2.000187 0.000187
+41 38 30 18 1.259822 1.999527 0.000473
+42 35 30 26 1.260107 2.000883 0.000883
+43 36 34 22 1.260113 2.000915 0.000915
+44 38 30 27 1.259878 1.999797 0.000203
+45 35 33 30 1.259826 1.999545 0.000455
+46 37 33 30 1.259745 1.999160 0.000840
+47 43 37 17 1.259998 2.000369 0.000369
+48 43 32 28 1.259857 1.999695 0.000305
+49 43 39 21 1.259863 1.999725 0.000275
+50 38 37 34 1.260000 2.000376 0.000376
+51 48 36 23 1.259947 2.000123 0.000123
+52 46 40 24 1.259872 1.999768 0.000232
+53 43 39 33 1.259920 1.999994 0.000006
+54 47 44 22 1.259940 2.000090 0.000090
+55 41 40 39 1.259936 2.000070 0.000070
+56 44 39 39 1.259910 1.999946 0.000054
+57 48 42 33 1.259864 1.999729 0.000271
+58 51 38 36 1.260037 2.000552 0.000552
+59 49 41 38 1.259950 2.000139 0.000139
+60 51 45 33 1.259960 2.000187 0.000187
+100 75 75 68 1.259921 1.999998 0.000002</script>
+<script>
+const $=id=>document.getElementById(id);let data=[],py;
+function draw(){const W=$('chart').clientWidth,H=280,L=76,B=34,T=10,d=data.filter(r=>r[0]<=60),x=n=>L+(W-L-12)*n/61,y=e=>T+(H-T-B)*(-Math.log10(Math.max(e,1e-6)))/6;
+ let s='';for(let k=0;k<=6;k++)s+=`<line x1="${L}" x2="${W}" y1="${y(10**-k)}" y2="${y(10**-k)}" stroke="var(--line)"/><text x="${L-8}" y="${y(10**-k)+4}" text-anchor="end">${k?'0.'+'0'.repeat(k-1)+'1':'1'}</text>`;
+ for(const n of[1,10,20,30,40,50,60])s+=`<text x="${x(n)}" y="${H-8}" text-anchor="middle">${n==60?'n=60':n}</text>`;
+ s+=`<polyline fill="none" stroke="var(--blu)" points="${d.map(r=>x(r[0])+','+y(+r[6])).join(' ')}"/>`+d.map(r=>`<circle cx="${x(r[0])}" cy="${y(+r[6])}" r="3.5" fill="var(--blu)"><title>n=${r[0]}, 차이 ${r[6]}</title></circle>`).join('');$('chart').innerHTML=s}
+function show(text){data=text.trim().split('\n').map(l=>l.trim().split(' '));$('rows').innerHTML=data.map(r=>`<tr><td>${r[0]}</td><td>(${r[1]}, ${r[2]}, ${r[3]})</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('');draw()}
+async function run(){const b=$('run');b.disabled=true;try{
+ if(!py){$('state').textContent='파이썬을 불러오는 중 (처음에는 몇 초 걸린다)';
+  if(!window.loadPyodide)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+  py=await loadPyodide()}
+ $('state').textContent='코드를 실행하는 중';await new Promise(r=>setTimeout(r,50));
+ const out=[];py.setStdout({batched:s=>out.push(s)});const t=performance.now();await py.runPythonAsync($('code').textContent);
+ show(out.join('\n'));$('state').textContent=`방금 실행한 결과 (${((performance.now()-t)/1000).toFixed(1)}초 걸림)`
+}catch(e){console.error(e);$('state').textContent='파이썬을 불러오지 못해 저장된 결과를 보여 주는 중'}b.disabled=false}
+show($('saved').textContent);addEventListener('resize',draw);$('run').onclick=run;run();
+</script></body></html>
